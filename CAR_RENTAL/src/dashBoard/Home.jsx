@@ -1,247 +1,148 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import mercedesBg from '../assets/mercedes.jpg';
+
+const HIGHLIGHTS = [
+  { num: '01', title: 'True Price Transparency', desc: 'Complete itemized breakdown of rent, GST, insurance, delivery, extra km rate, and refundable deposit upfront.' },
+  { num: '02', title: 'Smart Condition Reports', desc: 'Before-pickup and return photo reports of exterior, tyres, fuel, and odometer saved for both customer and retailer.' },
+  { num: '03', title: 'Live Booking Tracker', desc: 'Real-time 5-stage progress from Booking Confirmed to Preparation, Ready for Pickup, Active, and Return Completed.' },
+  { num: '04', title: 'Smart Car Comparison', desc: 'Compare 2–3 cars side by side on mileage, seats, daily price, included km, and security deposit.' },
+  { num: '05', title: 'Deposit Refund Tracker', desc: 'Track refundable deposit status, any deductions with proof, and expected refund date clearly.' },
+  { num: '06', title: '24/7 Roadside Assistance', desc: 'Emergency breakdown help, towing assistance, and replacement-car requests straight from your dashboard.' },
+  { num: '07', title: 'Flexible Rental Modes', desc: 'Self-drive or chauffeur-driven bookings across hourly, daily, weekly, and monthly plans.' },
+  { num: '08', title: 'Trip Cost Estimator', desc: 'Estimate total road-trip budget including rental, fuel, highway tolls, and extra-km charges before booking.' },
+  { num: '09', title: 'Verified Car Profiles', desc: 'View verified RC, insurance policy, PUC certificate, service history, and cleanliness grade on every vehicle.' },
+  { num: '10', title: 'Loyalty & Referral Credits', desc: 'Earn ₹250 loyalty credits per completed trip and share referral codes for instant booking discounts.' }
+];
 
 export default function Home({ user }) {
-  const navigate = useNavigate();
-  const [city, setCity] = useState('Agra');
-  const [pickupDate, setPickupDate] = useState('');
-
-  const featuredCars = [
-    {
-      name: 'Hyundai Creta SX',
-      category: 'SUV • Automatic',
-      price: '₹2,200',
-      seats: '5 Seats',
-      fuel: 'Petrol',
-      tag: 'Most Booked',
-    },
-    {
-      name: 'Maruti Swift ZXI',
-      category: 'Hatchback • Manual',
-      price: '₹1,200',
-      seats: '5 Seats',
-      fuel: 'Petrol',
-      tag: 'Budget Friendly',
-    },
-    {
-      name: 'Mahindra Thar 4x4',
-      category: 'Off-Road SUV • Automatic',
-      price: '₹3,500',
-      seats: '4 Seats',
-      fuel: 'Diesel',
-      tag: 'Premium',
-    },
-  ];
-
-  const handleQuickSearch = (e) => {
-    e.preventDefault();
-    if (user?.role === 'customer') {
-      navigate('/customer-dashboard');
-    } else {
-      navigate('/auth?role=customer');
-    }
-  };
-
   return (
-    <div className="bg-slate-950 text-white">
-  
+    <div>
       <section
-        className="relative min-h-[88vh] flex flex-col items-center justify-center px-6 py-16 text-center bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/images/hero-car.jpg')" }}
+        className="hero-mercedes"
+        style={{ backgroundImage: `url(${mercedesBg})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-950/70 to-slate-950" />
+        <div className="hero-overlay" />
 
-        <div className="relative z-10 flex flex-col items-center max-w-4xl w-full">
-          <span className="px-4 py-1.5 text-xs font-semibold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/30 rounded-full mb-5 backdrop-blur-sm">
-            Smart Fleet & Peer-to-Peer Car Rental
-          </span>
+        <div className="hero-inner">
+          <div className="hero-content-box">
+            <span className="hero-tag">
+              CarSaathi · Fleet Availability & Booking Platform
+            </span>
 
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">
-            Drive Your Way, or <span className="text-amber-400">Earn From Your Fleet</span>
-          </h1>
+            <h1 className="hero-title">
+              Transparent <span>Car Rental</span> & Private Fleet Management
+            </h1>
 
-          <p className="mt-4 text-slate-300 max-w-2xl text-base md:text-lg">
-            Book verified self-drive cars in minutes or list your vehicles as a retailer to manage bookings and earnings effortlessly.
+            <p className="hero-subtitle">
+              CarSaathi connects independent vehicle retailers with verified customers. Every retailer manages their own private fleet with photos, pricing, documents, and schedules — while customers compare cars, estimate trip budgets, and track bookings live.
+            </p>
+
+            <div className="hero-actions">
+              {!user ? (
+                <>
+                  <Link to="/auth?role=customer" className="btn btn-primary">
+                    Login as Customer →
+                  </Link>
+                  <Link to="/auth?role=retailer" className="btn btn-white">
+                    Login as Retailer
+                  </Link>
+                </>
+              ) : (
+                <Link
+                  to={
+                    user.role === 'retailer'
+                      ? '/retailer-dashboard'
+                      : '/customer-dashboard'
+                  }
+                  className="btn btn-blue"
+                >
+                  Open {user.role === 'retailer' ? 'Retailer' : 'Customer'} Dashboard →
+                </Link>
+              )}
+            </div>
+
+            <div className="hero-meta-strip">
+              <div className="hero-meta-item">
+                <strong>Category</strong>
+                <span>Fleet Availability & Mobility</span>
+              </div>
+              <div className="hero-meta-item">
+                <strong>Entity Privacy</strong>
+                <span>Isolated Retailer Portals</span>
+              </div>
+              <div className="hero-meta-item">
+                <strong>Pricing</strong>
+                <span>100% Upfront Breakdown</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" className="section-wrap">
+        <div className="section-head">
+          <span className="section-kicker">About CarSaathi</span>
+          <h2 className="section-title">10 Built-In Capabilities for Customers & Retailers</h2>
+          <p className="section-desc">
+            Vehicles are only visible after signing in. Choose your role to access either the multi-retailer Customer Portal or your private Retailer Fleet Portal.
           </p>
-
-          {/* CTA Buttons */}
-          <div className="mt-8 flex flex-wrap gap-4 justify-center">
-            {!user ? (
-              <>
-                <Link
-                  to="/auth?role=customer"
-                  className="px-7 py-3.5 bg-white text-slate-950 font-bold rounded-xl hover:bg-slate-200 shadow-lg transition"
-                >
-                  Rent a Car (Customer)
-                </Link>
-                <Link
-                  to="/auth?role=retailer"
-                  className="px-7 py-3.5 bg-amber-500 text-slate-950 font-bold rounded-xl hover:bg-amber-400 shadow-lg transition"
-                >
-                  List Your Car (Retailer)
-                </Link>
-              </>
-            ) : (
-              <Link
-                to={user.role === 'retailer' ? '/retailer-dashboard' : '/customer-dashboard'}
-                className="px-7 py-3.5 bg-amber-500 text-slate-950 font-bold rounded-xl hover:bg-amber-400 shadow-lg transition"
-              >
-                Open {user.role === 'retailer' ? 'Retailer' : 'Customer'} Dashboard →
-              </Link>
-            )}
-          </div>
-
-          <form
-            onSubmit={handleQuickSearch}
-            className="mt-12 w-full max-w-3xl bg-slate-900/90 backdrop-blur-md border border-slate-800 p-4 rounded-2xl shadow-2xl grid grid-cols-1 md:grid-cols-3 gap-3 text-left"
-          >
-            <div>
-              <label className="block text-xs text-slate-400 mb-1">Pick-up City</label>
-              <input
-                type="text"
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                placeholder="Enter city..."
-                className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-400"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs text-slate-400 mb-1">Pick-up Date</label>
-              <input
-                type="date"
-                value={pickupDate}
-                onChange={(e) => setPickupDate(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-white focus:outline-none focus:border-amber-400"
-              />
-            </div>
-
-            <div className="flex items-end">
-              <button
-                type="submit"
-                className="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg text-sm transition"
-              >
-                Find Available Cars
-              </button>
-            </div>
-          </form>
-        </div>
-      </section>
-
-      <section className="border-y border-slate-800 bg-slate-900/50">
-        <div className="max-w-6xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div>
-            <p className="text-3xl font-extrabold text-amber-400">250+</p>
-            <p className="text-sm text-slate-400 mt-1">Verified Fleet Cars</p>
-          </div>
-          <div>
-            <p className="text-3xl font-extrabold text-white">80+</p>
-            <p className="text-sm text-slate-400 mt-1">Active Car Retailers</p>
-          </div>
-          <div>
-            <p className="text-3xl font-extrabold text-amber-400">4.9 ★</p>
-            <p className="text-sm text-slate-400 mt-1">Customer Rating</p>
-          </div>
-          <div>
-            <p className="text-3xl font-extrabold text-white">24/7</p>
-            <p className="text-sm text-slate-400 mt-1">Instant Booking Support</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="max-w-6xl mx-auto px-6 py-16">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
-          <div>
-            <p className="text-amber-400 text-xs font-bold uppercase tracking-wider">Popular Choices</p>
-            <h2 className="text-3xl font-bold mt-1">Featured Cars Ready to Rent</h2>
-          </div>
-          <Link
-            to={user?.role === 'customer' ? '/customer-dashboard' : '/auth?role=customer'}
-            className="text-sm text-amber-400 hover:underline mt-3 md:mt-0"
-          >
-            View all cars →
-          </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {featuredCars.map((car, index) => (
-            <div
-              key={index}
-              className="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-amber-500/50 transition flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-1 text-xs font-semibold bg-amber-500/15 text-amber-300 rounded-md">
-                    {car.tag}
-                  </span>
-                  <span className="text-xs text-slate-400">{car.seats} • {car.fuel}</span>
-                </div>
-
-                <h3 className="text-xl font-bold mt-4">{car.name}</h3>
-                <p className="text-sm text-slate-400 mt-1">{car.category}</p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
-                <div>
-                  <span className="text-2xl font-extrabold text-white">{car.price}</span>
-                  <span className="text-xs text-slate-400"> / day</span>
-                </div>
-                <Link
-                  to={user?.role === 'customer' ? '/customer-dashboard' : '/auth?role=customer'}
-                  className="px-4 py-2 bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-sm font-semibold rounded-lg transition"
-                >
-                  Book Now
-                </Link>
-              </div>
+        <div className="minimal-grid-3">
+          {HIGHLIGHTS.map((item) => (
+            <div key={item.num} className="minimal-card">
+              <span className="step-tag">Feature {item.num}</span>
+              <h3 style={{ margin: '0 0 8px 0', fontSize: '17px' }}>{item.title}</h3>
+              <p style={{ margin: 0, fontSize: '14px', color: '#475569' }}>{item.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="bg-slate-900/60 border-t border-slate-800 py-16 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center max-w-xl mx-auto mb-12">
-            <p className="text-amber-400 text-xs font-bold uppercase tracking-wider">Simple Workflow</p>
-            <h2 className="text-3xl font-bold mt-1">Built for Both Renters & Retailers</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 bg-slate-950 border border-slate-800 rounded-2xl">
-              <span className="w-9 h-9 flex items-center justify-center rounded-lg bg-amber-500 text-slate-950 font-bold mb-4">
-                1
-              </span>
-              <h3 className="text-lg font-bold">Choose Your Role</h3>
-              <p className="text-sm text-slate-400 mt-2">
-                Sign up as a Customer to browse available cars, or as a Retailer to list and manage your fleet.
+      <section className="band-white">
+        <div className="section-wrap">
+          <div className="minimal-grid-2">
+            <div className="minimal-card">
+              <span className="card-badge-label">Customer Portal</span>
+              <h3 style={{ margin: '0 0 8px 0', fontSize: '21px' }}>
+                Compare, Estimate & Book With Zero Surprises
+              </h3>
+              <p style={{ margin: 0, fontSize: '14px', color: '#475569' }}>
+                Logged-in customers can browse cars added by all retailers, compare up to 3 vehicles, verify RC/insurance documents, track live pickup stages, and monitor deposit refunds.
               </p>
+              <ul className="clean-list">
+                <li>See all available vehicles across multiple retailers</li>
+                <li>Flexible hourly, daily, weekly & monthly rental plans</li>
+                <li>24/7 Emergency Roadside Assistance & Loyalty Rewards</li>
+              </ul>
+              <Link to="/auth?role=customer" className="btn btn-primary btn-sm">
+                Enter Customer Portal →
+              </Link>
             </div>
 
-            <div className="p-6 bg-slate-950 border border-slate-800 rounded-2xl">
-              <span className="w-9 h-9 flex items-center justify-center rounded-lg bg-amber-500 text-slate-950 font-bold mb-4">
-                2
-              </span>
-              <h3 className="text-lg font-bold">Request or Approve</h3>
-              <p className="text-sm text-slate-400 mt-2">
-                Customers send rental requests with dates; Retailers review and approve them directly from their dashboard.
+            <div className="minimal-card">
+              <span className="card-badge-label">Retailer Portal</span>
+              <h3 style={{ margin: '0 0 8px 0', fontSize: '21px' }}>
+                Separate Private Entity Per Fleet Owner
+              </h3>
+              <p style={{ margin: 0, fontSize: '14px', color: '#475569' }}>
+                Each retailer operates independently. You only view your own cars, your own customer requests, condition inspection photos, and deposit refund settlements.
               </p>
-            </div>
-
-            <div className="p-6 bg-slate-950 border border-slate-800 rounded-2xl">
-              <span className="w-9 h-9 flex items-center justify-center rounded-lg bg-amber-500 text-slate-950 font-bold mb-4">
-                3
-              </span>
-              <h3 className="text-lg font-bold">Track History & Status</h3>
-              <p className="text-sm text-slate-400 mt-2">
-                Both panels maintain real-time request status, booking history with date filters, and profile details.
-              </p>
+              <ul className="clean-list">
+                <li>Upload photos, pricing, deposits, mileage & RC/insurance docs</li>
+                <li>Advance bookings through all 5 live tracker stages</li>
+                <li>Handle roadside alerts & deposit inspection settlements</li>
+              </ul>
+              <Link to="/auth?role=retailer" className="btn btn-blue btn-sm">
+                Enter Retailer Portal →
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-slate-800 py-8 px-6 text-center text-sm text-slate-500">
-        <p className="font-semibold text-slate-300">DriveFleet — Car Rental & Fleet Management System</p>
-        <p className="mt-1">Built with React & Tailwind CSS</p>
+      <footer className="footer-bar">
+        <strong>CarSaathi</strong> — Minimalist Fleet Availability, Telematics & Booking Platform
       </footer>
     </div>
   );

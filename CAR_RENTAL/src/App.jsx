@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './dashBoard/Home';
@@ -6,13 +6,13 @@ import Auth from './dashBoard/Auth';
 import RetailerDashboard from './dashBoard/RetailerDashboard';
 import CustomerDashboard from './dashBoard/CustomerDashboard';
 
-export default function App() {
-  const [user, setUser] = useState(null);
+function getSavedUser() {
+  const saved = localStorage.getItem('carRentalUser');
+  return saved ? JSON.parse(saved) : null;
+}
 
-  useEffect(() => {
-    const saved = localStorage.getItem('carRentalUser');
-    if (saved) setUser(JSON.parse(saved));
-  }, []);
+export default function App() {
+  const [user, setUser] = useState(getSavedUser);
 
   return (
     <BrowserRouter>

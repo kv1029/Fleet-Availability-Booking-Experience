@@ -3,40 +3,51 @@ import { Link, useNavigate } from 'react-router-dom';
 export default function Navbar({ user, setUser }) {
   const navigate = useNavigate();
 
-  const handleLogout = () => {
+  function handleLogout() {
     localStorage.removeItem('carRentalUser');
     setUser(null);
     navigate('/');
-  };
+  }
 
   return (
-    <nav className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white shadow">
-      <Link to="/" className="text-xl font-bold tracking-wide text-amber-400">
-        DriveFleet
+    <nav className="navbar">
+      <Link to="/" className="nav-brand">
+        <span className="brand-mark" />
+        CarSaathi
       </Link>
 
-      <div className="flex items-center gap-4">
-        <Link to="/" className="hover:text-amber-300">Home</Link>
+      <div className="nav-right">
+        <Link to="/" className="nav-link">
+          Overview
+        </Link>
+        <a href="/#about" className="nav-link">
+          Features
+        </a>
 
         {!user ? (
-          <Link
-            to="/auth"
-            className="px-4 py-2 bg-amber-500 text-slate-900 font-semibold rounded hover:bg-amber-400"
-          >
-            Login / Sign Up
-          </Link>
+          <>
+            <Link to="/auth?role=customer" className="nav-link">
+              Customer Login
+            </Link>
+            <Link to="/auth?role=retailer" className="nav-link">
+              Retailer Login
+            </Link>
+            <Link to="/auth" className="btn btn-primary btn-sm">
+              Sign In
+            </Link>
+          </>
         ) : (
           <>
+            <span className="nav-user-pill">
+              {user.name} · {user.role === 'retailer' ? 'Retailer' : 'Customer'}
+            </span>
             <Link
               to={user.role === 'retailer' ? '/retailer-dashboard' : '/customer-dashboard'}
-              className="hover:text-amber-300"
+              className="btn btn-blue btn-sm"
             >
-              Dashboard ({user.role})
+              My Dashboard
             </Link>
-            <button
-              onClick={handleLogout}
-              className="px-3 py-1.5 bg-red-600 rounded hover:bg-red-500 text-sm"
-            >
+            <button onClick={handleLogout} className="btn btn-outline btn-sm">
               Logout
             </button>
           </>
